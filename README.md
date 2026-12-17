@@ -1,34 +1,71 @@
-# Hi, I’m Bidyut Hazra
+# Bidyut Hazra
 
-I’m a full-stack web developer based in Kolkata, India. I build web interfaces with React and TypeScript, and APIs with Node.js and Laravel. I’m especially interested in what happens between requests: how a login stays valid, how a server knows a device is still online, and how a browser extension remembers where it left off.
+**Backend-focused full-stack developer** · Kolkata, India
 
-## Selected projects
+I build web applications and APIs with JavaScript, TypeScript, Node.js, React and Laravel. I'm particularly interested in how software behaves when things go wrong: concurrent requests, expired sessions, interrupted connections and inconsistent data.
 
-### sAuth · Authentication and session management
+[Portfolio](https://portfolio-brown-one-98.vercel.app) · [Portfolio source](https://github.com/strengerx/portfolio) · [GitHub projects](https://github.com/strengerx?tab=repositories)
 
-What happens if two requests try to refresh the same session at once? In sAuth, MongoDB stores user records and Redis tracks the current refresh token for each session. A Lua script checks and replaces the token in a single operation. If an old token reappears, the service revokes the session. The repository walks through login, refresh, and logout, and includes regression tests for the authentication flow. [Explore sAuth](https://github.com/strengerx/sAuth)
+---
 
-### Procrastinator’s Roastmaster · Chrome extension
+## Selected work
 
-I built a Chrome extension that gives me a hard time for spending too long on YouTube. It counts active browsing time, pauses when I switch away, and puts the roast directly over the page, even in fullscreen. Chrome can suspend an extension’s background worker, so the tracker saves its state locally and resumes from browser events. The developer controls let you simulate five minutes of browsing and see the result immediately. [Try Roastmaster](https://github.com/strengerx/procrastinators-roastmaster)
+### [sAuth](https://github.com/strengerx/sAuth) — Authentication engineering
 
-### B2B MTO · Product catalog API
+An Express authentication service that separates user persistence from session state.
 
-This Express API manages products, brands, categories, and users. A catalog request passes through Zod validation before the service and database layers handle it. If you want to explore the project, start the server and open `/api-docs` for the interactive Swagger reference. The integration tests use Supertest and an in-memory MongoDB instance. [Explore B2B MTO](https://github.com/strengerx/b2b-mto)
+- MongoDB stores users; Redis stores refresh sessions and shared rate-limit counters.
+- Atomic Lua scripts handle token rotation and revoke sessions on refresh-token reuse.
+- JWT verification enforces token type, algorithm, issuer and audience.
+- Includes dependency readiness checks, an OpenAPI contract and 18 regression tests verified against a real Redis server.
 
-### EMS Server · Device registration and activity tracking
+**Stack:** Node.js · Express · MongoDB · Redis · JWT · Zod
 
-This backend connects employees, registered devices, and activity records. Devices send periodic heartbeats so the server can track when they were last online. They can also submit activity in batches, with each record tied to a device and employee. The project combines REST endpoints for those workflows with Socket.IO for real-time communication. [Explore EMS Server](https://github.com/strengerx/ems-server)
+### [Procrastinator's Roastmaster](https://github.com/strengerx/procrastinators-roastmaster) — Chrome extension
 
-## Tools I work with
+A local-first productivity tool that measures active browsing time and delivers configurable interventions.
 
-| Area | Tools |
+- Handles Manifest V3 background-worker suspension using persistent local state and browser events.
+- Uses Shadow DOM overlays, browser notifications and network-level focus rules.
+- Includes a dashboard, configurable tracking and developer controls for testing timing behavior.
+
+**Stack:** JavaScript · Chrome Extension APIs · Manifest V3
+
+### [EMS Server](https://github.com/strengerx/ems-server) + [EMS Agent](https://github.com/strengerx/ems-agent) — Device authorization and synchronization
+
+A two-repository reference project exploring authenticated device communication and consent-based activity collection.
+
+- Admin-only management, unique revocable device credentials and server-verified ownership.
+- Foreground consent, authenticated heartbeats and SQLite-backed activity batches.
+- Separates device credentials from administrator credentials and minimizes collected activity data.
+- Includes 14 access-control and agent-security regression tests across the two repositories.
+
+**Stack:** Node.js · Express · MongoDB · SQLite · Zod
+
+### [B2B MTO](https://github.com/strengerx/b2b-mto) — Modular catalog API
+
+A modular Express backend organized around authentication, users, brands, categories and a product module under development. It explores reusable services, request validation, API documentation and integration-test tooling.
+
+**Stack:** Node.js · Express · MongoDB · Mongoose · Zod · Swagger · Supertest
+
+---
+
+## Technical toolkit
+
+| Area | Technologies |
 | --- | --- |
-| Frontend | React, TypeScript, JavaScript, Vite, Tailwind CSS |
-| Backend | Node.js, Express, PHP, Laravel |
-| Data and sessions | MySQL, MongoDB, Mongoose, Redis |
-| API design and testing | OpenAPI, Swagger UI, Zod, Vitest, Supertest |
+| Languages | JavaScript, TypeScript, PHP |
+| Frontend | React, Vite, Tailwind CSS |
+| Backend | Node.js, Express, Laravel |
+| Data & state | MongoDB, MySQL, Redis, SQLite |
+| API design & testing | REST, OpenAPI, Zod, Vitest, Supertest |
+| Development | Git, GitHub Actions, Docker Compose |
 
-## Frontend work
+## Current interests
 
-My portfolio is built with React and Vite. It uses CSS custom properties for the visual design and Framer Motion for the mobile menu and opening animation. The project descriptions live in a separate data file, so I can update the content without editing the components. [Browse the portfolio source](https://github.com/strengerx/portfolio)
+- Database concurrency, transaction isolation and failure recovery
+- Distributed authentication, idempotency and reliable synchronization
+- Building maintainable backend systems and exploring NestJS
+
+I care about clear architecture, honest documentation, reproducible tests and understanding the trade-offs behind implementation decisions.
+
